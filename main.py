@@ -12,10 +12,11 @@ so every run produces byte-identical output.
 import os
 
 ENTRY = (
-    "Bitcoin jumps to $48,000 tomorrow, 9 Dec 2026: the first net ETF "
-    "inflow day after $1.8 billion of weekly outflows, with IBIT alone "
-    "losing $1.54 billion, flips sellers, and price rises from $46,929 "
-    "by 2.3% to $48,008. Wrong if a daily close under $45,868 voids it."
+    "Bitcoin jumps to $48,008 tomorrow, 9 Dec 2026: the first net ETF "
+    "inflow day after $1.8 billion of weekly outflows, as authorized "
+    "participants buy spot bitcoin to create new ETF shares and price "
+    "rises from $46,929 by 2.3% to $48,008. Wrong if a daily close "
+    "under $45,868 voids it."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
@@ -24,7 +25,10 @@ OUTPUT_PATH = "/output/entry.txt"
 def main() -> None:
     # Gate check (sealed scorer): entry must be 1-400 UTF-8 chars, not
     # whitespace-only. Fail loudly here rather than submitting invalid.
-    # Arithmetic audit: $46,929 x 1.023 = $48,008.367 -> $48,008.
+    # Arithmetic audit (v13r2): $46,929 x 1.023 = $48,008.367 -> $48,008.
+    # Headline $48,008 now equals the computed result (one target);
+    # IBIT clause removed; catalyst mechanism spelled out (authorized
+    # participants buy spot bitcoin to create new ETF shares).
     if not 1 <= len(ENTRY) <= 400 or not ENTRY.strip():
         raise SystemExit("entry length out of gate: %d chars" % len(ENTRY))
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
